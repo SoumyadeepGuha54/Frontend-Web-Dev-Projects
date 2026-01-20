@@ -1,0 +1,357 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    line-height: 1.6;
+    color: #333;
+    background-image: url('depositphotos_65517353-stock-photo-empty-brown-wooden-table-and.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    min-height: 100vh;
+}
+
+/* Add overlay to improve text readability */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: -1;
+}
+
+/* Header Styles */
+header {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+header section:first-child {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header img {
+    max-width: 200px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-style: italic;
+    font-size: 18px;
+    color: #8B4513;
+    margin-bottom: 10px;
+}
+
+/* Navigation Styles */
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin: 20px 0;
+}
+
+nav li {
+    font-weight: bold;
+    color: #8B4513;
+    transition: all 0.3s ease;
+    padding: 10px 15px;
+    border-radius: 25px;
+    background: rgba(139, 69, 19, 0.1);
+}
+
+/* Active page styling (Branches) */
+nav li:not(:has(a)) {
+    background: rgba(139, 69, 19, 0.25);
+    color: #5D2F0A;
+    font-weight: bolder;
+    border: 2px solid #8B4513;
+}
+
+nav li:hover {
+    background: rgba(139, 69, 19, 0.2);
+    transform: translateY(-2px);
+}
+
+nav a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #D2691E;
+}
+
+/* HR Styling */
+hr {
+    border: none;
+    height: 2px;
+    background: linear-gradient(to right, transparent, #8B4513, transparent);
+    margin: 20px 0;
+}
+
+/* Main Content */
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Main intro paragraph */
+main section > p {
+    text-align: center;
+    font-size: 20px;
+    font-style: italic;
+    color: #8B4513;
+    margin-bottom: 40px;
+    padding: 15px;
+    background: rgba(139, 69, 19, 0.1);
+    border-radius: 10px;
+    border-left: 5px solid #D2691E;
+}
+
+/* Branches container */
+main section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+main section > p {
+    grid-column: 1 / -1;
+}
+
+/* Branch divisions */
+main section div {
+    background: rgba(139, 69, 19, 0.08);
+    padding: 30px;
+    border-radius: 15px;
+    border-left: 5px solid #8B4513;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+main section div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+    background: rgba(139, 69, 19, 0.12);
+}
+
+main section div h2 {
+    color: #8B4513;
+    margin-bottom: 20px;
+    font-size: 24px;
+    text-align: center;
+    border-bottom: 2px solid #D2691E;
+    padding-bottom: 12px;
+    position: relative;
+}
+
+/* Add decorative element to headings */
+/* main section div h2::after {
+    content: '🌍';
+    position: absolute;
+    right: 0;
+    bottom: 15px;
+    font-size: 20px;
+} */
+
+/* main section div:first-of-type h2::after {
+    content: '🇮🇳';
+} */
+
+/* List Styling */
+main section div ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+main section div li {
+    margin-bottom: 12px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #5D2F0A;
+    padding: 8px 15px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 8px;
+    border-left: 3px solid #D2691E;
+    transition: all 0.3s ease;
+    position: relative;
+    padding-left: 35px;
+}
+
+/* Add location icons */
+main section div li::before {
+    content: '📍';
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+main section div li:hover {
+    background: rgba(255, 255, 255, 0.8);
+    transform: translateX(5px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Footer */
+footer {
+    background: rgba(139, 69, 19, 0.9);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    font-size: 16px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    nav li {
+        justify-content: center;
+        text-align: center;
+    }
+    
+    main section {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    
+    main {
+        margin: 10px;
+        padding: 20px;
+    }
+    
+    main section div {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 15px 10px;
+    }
+    
+    header img {
+        max-width: 150px;
+    }
+    
+    header p {
+        font-size: 16px;
+    }
+    
+    nav li {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+    
+    main section > p {
+        font-size: 18px;
+        padding: 12px;
+    }
+    
+    main section div h2 {
+        font-size: 20px;
+    }
+    
+    main section div {
+        padding: 15px;
+    }
+    
+    main section div li {
+        font-size: 14px;
+        padding: 6px 12px;
+        padding-left: 30px;
+    }
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Add subtle animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+main {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+main section div {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+main section div:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+main section div:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+/* Enhanced link hover effects */
+a {
+    transition: all 0.3s ease;
+}
+
+/* Focus states for accessibility */
+/* a:focus,
+nav li:focus {
+    outline: 2px solid #D2691E;
+    outline-offset: 2px;
+} */
+
+/* Special styling for branch counts */
+main section div ul::after {
+    content: '';
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(139, 69, 19, 0.3);
+    font-size: 14px;
+    color: #8B4513;
+    font-style: italic;
+}
+
+main section div:first-of-type ul::after {
+    content: '8 locations across India';
+}
+
+main section div:last-of-type ul::after {
+    content: '5 international locations';
+}
